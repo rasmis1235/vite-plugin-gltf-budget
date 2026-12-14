@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist/cjs",
+    "declaration": false,
+    "sourceMap": false,
+    "paths": {
+      "gltf-budget/node": ["./node_modules/gltf-budget/dist/node.d.cts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

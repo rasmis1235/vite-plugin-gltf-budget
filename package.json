@@ -1,0 +1,70 @@
+{
+  "name": "vite-plugin-gltf-budget",
+  "version": "0.1.0",
+  "description": "Vite plugin that checks .gltf/.glb 3D assets against gltf-budget performance budgets during build and dev.",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "gltf",
+    "glb",
+    "gltf-budget",
+    "threejs",
+    "3d",
+    "webgl",
+    "performance",
+    "budget",
+    "ci"
+  ],
+  "homepage": "https://github.com/rasmis1235/vite-plugin-gltf-budget#readme",
+  "bugs": {
+    "url": "https://github.com/rasmis1235/vite-plugin-gltf-budget/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rasmis1235/vite-plugin-gltf-budget.git"
+  },
+  "license": "MIT",
+  "author": "Rasmi Ranjan Sahoo",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "gltf-budget": "^0.1.1"
+  },
+  "peerDependencies": {
+    "vite": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','dist-test']) require('fs').rmSync(d, {recursive: true, force: true})\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-pkg-markers.mjs",
+    "test": "npm run build && tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
